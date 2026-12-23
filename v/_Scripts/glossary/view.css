@@ -1,0 +1,11 @@
+.gl select { height: 32px; border-radius: 10px; }
+.gl-card { display: flex; flex-direction: column; gap: 12px; border-top: 3px solid var(--z-line2); }
+.gl-h { display: flex; gap: 10px; align-items: center; }
+.gl-def { font-size: 1.15em; line-height: 1.6; padding: 14px 16px; border-radius: 12px; background: rgba(var(--z-ov),.03); }
+.gl-in { flex: 1 1 280px; height: 40px; border-radius: 10px; padding: 0 12px; font-size: 1.05em; }
+.gl-res { padding: 10px 14px; border-radius: 12px; background: rgba(15,159,143,.08); border-left: 3px solid #0c8577; }
+.gl-res.is-mid { background: rgba(12,133,119,.08); border-left-color: #0c8577; } .gl-res.is-bad { background: rgba(229,72,77,.08); border-left-color: #e5484d; }
+.gl-term { font-size: 1.3em; font-weight: 900; margin-top: 4px; }
+.gl-opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.gl-opt { height: auto; min-height: 44px; padding: 8px 12px; border-radius: 12px; white-space: normal; background: var(--background-primary); border: 1px solid var(--background-modifier-border); cursor: pointer; font-weight: 600; }
+.gl-opt:hover:not([disabled]) { border-color: #0f9f8f; } .gl-opt.is-right { border-color: #0f9f8f; background: rgba(15,159,143,.16); } .gl-opt.is-wrong { border-color: #e5484d; background: rgba(229,72,77,.16); }
