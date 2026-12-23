@@ -1,0 +1,60 @@
+{
+  "name": "compsci-desktop",
+  "productName": "CompSci",
+  "version": "1.0.0",
+  "description": "CompSci for Windows and Mac",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "io.github.snfishy.compsci",
+    "productName": "CompSci",
+    "files": [
+      "main.cjs",
+      "icon.png",
+      "app/**/*"
+    ],
+    "icon": "icon.png",
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "artifactName": "CompSci-Setup.${ext}",
+      "shortcutName": "CompSci"
+    },
+    "portable": {
+      "artifactName": "CompSci-Portable.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.education",
+      "artifactName": "CompSci-Mac.${ext}",
+      "identity": null
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Education",
+      "artifactName": "CompSci-Linux.${ext}"
+    }
+  }
+}

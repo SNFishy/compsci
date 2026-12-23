@@ -1,3 +1,6 @@
 src/.cache/
 __pycache__/
 .DS_Store
+node_modules/
+src/desktop/app/
+src/desktop/dist/

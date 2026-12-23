@@ -10,6 +10,9 @@ A computer science revision app from A-level (AQA 7517 and OCR H446 together) to
 
 It is a static site: turn on GitHub Pages for the `main` branch (root folder). To try it locally run `python3 -m http.server 8000` and open http://localhost:8000.
 
+## Desktop app
+Windows and Mac downloads are on the [compsci-desktop release](https://github.com/SNFishy/compsci/releases/tag/compsci-desktop). The source is `src/desktop/`, and `.github/workflows/desktop.yml` rebuilds it whenever the site changes.
+
 To rebuild (Python 3, no extra packages): `cd src && python3 build.py /tmp/compsci-site && sh tools/publish.sh`. Check content with `python3 src/tools/check.py` (needs Node). The chapter format is described in `AUTHORING.md`.
 
 Notes and questions are original. The Free Books page lists open textbooks to read alongside, each under its own licence. Code font: JetBrains Mono (SIL Open Font License).
