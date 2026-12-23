@@ -152,7 +152,13 @@
 
       // --- desktop and phone apps
       const dk = card("Get the app", "oc-set-app");
-      dk.createEl("p", { cls: "oc-set-hint", text: "iPhone and iPad: open this site in Safari, tap Share, then Add to Home Screen. Android and computers: open the browser menu and choose Install app. It then works offline." });
+      if (/CompSciDesktop/.test(navigator.userAgent)) dk.createEl("p", { text: "You're using the CompSci desktop app. It updates itself from the website every time it starts." });
+      else {
+        dk.createEl("p", { text: "Download CompSci for Windows or Mac. It runs in its own window, works offline and uses the same cloud sync as the website." });
+        const dr = dk.createDiv({ cls: "oc-set-row" });
+        dr.createEl("a", { cls: "oc-btn", text: "Windows and Mac downloads", href: "https://github.com/SNFishy/compsci/releases/tag/compsci-desktop", attr: { target: "_blank", rel: "noreferrer" } });
+        dk.createEl("p", { cls: "oc-set-hint", text: "iPhone and iPad: open this site in Safari, tap Share, then Add to Home Screen. Android: open the browser menu and choose Install app." });
+      }
 
       // --- about
       const ab = card("About", "oc-set-about");

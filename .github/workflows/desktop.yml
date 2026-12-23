@@ -1,0 +1,59 @@
+# Builds the CompSci desktop apps (Windows and Mac) and puts them on the "compsci-desktop" release.
+# Each system publishes its own download as soon as it is built, so a wait for a Mac machine never holds back Windows.
+name: CompSci desktop apps
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, claude/project-thread-eto413]
+    paths: ["index.html", "app/**", "v/**", "icons/**", "src/desktop/**", ".github/workflows/desktop.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: compsci-desktop
+  cancel-in-progress: true
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: src/desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Copy in the built site
+        run: |
+          rm -rf app && mkdir app
+          cd ../..
+          cp -R index.html manifest.webmanifest sw.js app icons v src/desktop/app/
+      - run: npm ci --no-audit --no-fund
+      - name: Build
+        run: npx electron-builder --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - name: Put it on the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: compsci-desktop
+          NOTES: |
+            The CompSci desktop app, rebuilt every time the site updates.
+
+            **Windows:** download `CompSci-Setup.exe` and run it. If Windows SmartScreen appears, choose More info, then Run anyway. `CompSci-Portable.exe` runs without installing.
+            **Mac:** download `CompSci-Mac.dmg`, open it and drag CompSci into Applications. The first time, right-click the app and choose Open.
+
+            Progress in the desktop app is separate from the browser. Use cloud sync (Settings) to carry it between them.
+        run: |
+          shopt -s nullglob
+          files=(dist/*.exe dist/*.dmg)
+          test ${#files[@]} -gt 0
+          # the other system may create the release at the same moment, so check again if creating it fails
+          gh release view "$TAG" >/dev/null 2>&1 \
+            || gh release create "$TAG" --target "$GITHUB_SHA" --title "CompSci for Windows and Mac" --notes "$NOTES" --latest \
+            || gh release view "$TAG" >/dev/null
+          gh release upload "$TAG" "${files[@]}" --clobber
